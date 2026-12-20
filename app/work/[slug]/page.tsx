@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { findProject, projects } from "@/lib/projects";
+import { ProjectArt } from "@/app/components/ProjectArt";
 import { Workflow } from "@/app/components/Workflow";
 
 export async function generateMetadata({
@@ -48,16 +49,19 @@ export default async function ProjectPage({
         ← All projects
       </Link>
       <header className="case-header">
-        <p className="meta">
-          {project.company} ({project.period}), {project.category}
-        </p>
-        <h1>{project.title}</h1>
-        <p className="case-intro">{project.intro}</p>
-        <ul className="tags" aria-label="Technologies">
-          {project.stack.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
+        <div>
+          <p className="meta">
+            {project.company} ({project.period}), {project.category}
+          </p>
+          <h1>{project.title}</h1>
+          <p className="case-intro">{project.intro}</p>
+          <ul className="tags" aria-label="Technologies">
+            {project.stack.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </div>
+        <ProjectArt slug={project.slug} />
       </header>
       <Workflow project={project} />
       {project.image && (

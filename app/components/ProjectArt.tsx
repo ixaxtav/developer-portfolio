@@ -1,7 +1,12 @@
-// The case studies cover private systems. Use original diagrams on the index.
+// The case studies cover private systems. Use original diagrams on the index and detail pages.
 function Routing() {
   return (
     <>
+      <path
+        d="M64 91Q70 24 162 21C256 13 311 39 307 90Q304 165 193 163C106 163 60 136 64 91Z"
+        fill="var(--sky)"
+        stroke="none"
+      />
       <path d="M30 91h28l33-32h36M257 121h42l31-31h24M256 68h51l18-18h23M39 139h40l20-20h34" />
       <g fill="var(--highlight)">
         <circle cx="30" cy="91" r="6" />
@@ -30,6 +35,11 @@ function Routing() {
 function Devices() {
   return (
     <>
+      <path
+        d="M64 87C65 43 112 13 205 13C280 13 314 58 316 103Q309 168 191 170Q57 170 64 87Z"
+        fill="var(--sky)"
+        stroke="none"
+      />
       <path strokeDasharray="4 7" d="M24 130h70m192 0h70M51 85h45m188 0h45" />
       <path d="M51 121v18m-8-9h16m262-54v18m-9-9h18" />
       <g fill="currentColor">
@@ -66,6 +76,11 @@ function Devices() {
 function Recruiting() {
   return (
     <>
+      <path
+        d="M66 94Q65 20 188 18C289 12 320 54 316 97C313 153 275 165 185 167Q70 172 66 94Z"
+        fill="var(--sky)"
+        stroke="none"
+      />
       <path d="M47 47h16m-8-8v16m260 71h20m-10-10v20M61 128h10m-5-5v10" />
       <path
         d="M316 32q0 14 13 14-13 0-13 14 0-14-13-14 13 0 13-14Z"
@@ -93,7 +108,7 @@ export function ProjectArt({ slug }: { slug: string }) {
       viewBox="0 0 380 184"
       fill="none"
       stroke="currentColor"
-      strokeWidth="2.5"
+      strokeWidth="2.8"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
