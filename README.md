@@ -2,7 +2,7 @@
 
 [www.ixaxtavarez.com](https://www.ixaxtavarez.com)
 
-A personal portfolio for my work as a lead full-stack developer. Built with Next.js 16, React 19, TypeScript, and plain CSS. The visual direction carries on the original site: a black-and-white masthead, double rules between sections, Roboto Serif for reading, Courier Prime for labels and links, and a yellow highlighter sweep on hover.
+A personal portfolio for my work as a lead full-stack developer. Built with Next.js 16, React 19, TypeScript, and plain CSS. The visual direction carries on the original site: black ink on warm paper, double rules, Roboto Serif, Courier Prime, and a yellow marker stroke. The home page leads with three illustrated case studies. The marker and arrow draw once. Project illustrations respond to hover and keyboard focus. Reduced motion keeps the layout still.
 
 ## Develop
 
@@ -22,7 +22,9 @@ npm run check
 npm audit --audit-level=moderate
 ```
 
-`check` runs ESLint, TypeScript, the production build, and integration tests. The tests start and stop an isolated loopback production server on a free port. They verify pages and internal links, current career content, nonce-based CSP, headers, removed assets, PDF delivery/indexing, robots, sitemap, and social previews. They do not call third-party services or send messages. Visual/mobile and assistive-technology review remain manual checks.
+`check` runs ESLint, TypeScript, the production build, and integration tests. The tests start and stop an isolated loopback production server on a free port. They verify pages and internal links, current career content, nonce-based CSP, headers, removed assets, PDF delivery/indexing, robots, sitemap, and social previews. They do not call third-party services or send messages. The tests also check role dates, project links and social titles. Visual and assistive-technology review remain manual checks.
+
+For layout changes, check the greeting and portrait together at 320, 390, 768 and 1440 pixels. Tab through the project links, follow each case study, return to Selected work and verify the contact link. Check the stacked workflow at 600 pixels and below, and repeat with reduced motion enabled.
 
 ESLint 9 is retained for the current Next.js React/accessibility plugin peer compatibility; upgrade it when those plugins support ESLint 10. This is development tooling, not a deployed runtime dependency.
 
@@ -32,6 +34,7 @@ CI runs on pull requests and pushes to main. Dependabot checks npm weekly and Gi
 
 - `content/profile.json`: public professional facts, job dates, skills, and résumé copy. Keep it free of private phone numbers, precise addresses, and credentials.
 - `lib/projects.ts`: case-study narratives and conceptual workflows. Describe actual contributions; don't invent performance metrics or publish internal business rules.
+- `app/components/ProjectArt.tsx` holds decorative, inline SVGs keyed by project slug. Add matching art for each new case study.
 - `app/work/[slug]/page.tsx`: case-study pages.
 - `app/globals.css`: responsive design, visible focus, reduced-motion, and print styles.
 - `public/avatar.jpg`: the portrait.

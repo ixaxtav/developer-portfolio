@@ -87,13 +87,42 @@ test("pages render current content, one main heading, and their own canonical UR
   assert.match(home, /Lead Developer/);
   assert.match(home, /Aug 2026/);
   assert.match(home, /Jan 2018/);
-  assert.ok(
-    home.indexOf("AllClear.ai</h3>") < home.indexOf("DataRemote, Inc.</h3>"),
-  );
+  const current = home.indexOf("AllClear.ai</h3>");
+  assert.ok(current !== -1 && current < home.indexOf("DataRemote, Inc.</h3>"));
+  const firstJob = home
+    .slice(current, home.indexOf("</article>", current))
+    .replace(/<[^>]*>/g, " ")
+    .replace(/\s+/g, " ");
+  assert.match(firstJob, /Lead Developer Aug 2026 – Present/);
+  assert.match(firstJob, /Senior Full Stack Engineer Apr 2024 – Aug 2026/);
+  assert.doesNotMatch(firstJob, /Apr 2024 – Present/);
   assert.doesNotMatch(
     home,
     /35,000|task-management-app|bmi-calculator|tic-tac-toe/,
   );
+});
+
+test("each selected project has one link and a project-specific social preview", async () => {
+  const home = await (await fetch(base)).text();
+  const work = home.slice(
+    home.indexOf('id="work"'),
+    home.indexOf('id="experience"'),
+  );
+  for (const path of pagePaths.filter((item) => item.startsWith("/work/"))) {
+    assert.equal(work.split(`href="${path}"`).length - 1, 1, path);
+    const html = await (await fetch(base + path)).text();
+    const headline = html.match(/<h1[^>]*>([^<]+)<\/h1>/)?.[1];
+    assert.ok(headline);
+    assert.ok(
+      html.includes(
+        `property="og:url" content="https://www.ixaxtavarez.com${path}"`,
+      ),
+    );
+    for (const tag of ["og:title", "twitter:title"]) {
+      const title = html.match(new RegExp(`"${tag}" content="([^"]+)"`))?.[1];
+      assert.ok(title?.includes(headline), `${path} ${tag}`);
+    }
+  }
 });
 
 test("CSP binds all executable scripts to fresh server-generated nonces", async () => {
