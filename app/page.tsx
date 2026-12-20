@@ -38,9 +38,9 @@ export default function Home() {
         <div className="portrait">
           <Image
             src="/avatar.jpg"
-            alt="Ixax Tavarez"
-            width={640}
-            height={640}
+            alt="Illustration of Ixax Tavarez smiling with a yellow coffee mug"
+            width={800}
+            height={800}
             preload
             unoptimized
           />

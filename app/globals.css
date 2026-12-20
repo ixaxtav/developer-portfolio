@@ -308,11 +308,6 @@ img {
 }
 .portrait img {
   border: 2px solid var(--ink);
-  filter: grayscale(1) contrast(1.08);
-  transition: filter 350ms;
-}
-.portrait:hover img {
-  filter: none;
 }
 .annotation {
   position: absolute;
@@ -643,7 +638,7 @@ img {
 .case-study > .workflow .workflow-steps li > span:last-child {
   font-size: 14px;
 }
-/* Grayscale until hovered, like the portrait and the original site's project images. */
+/* Keep the grayscale hover treatment on case-study screenshots. */
 .case-image {
   margin-top: 32px;
 }
