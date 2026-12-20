@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
   },
-  twitter: { card: "summary_large_image", title, description },
+  twitter: { card: "summary_large_image" },
 };
 
 export default async function RootLayout({
@@ -45,7 +45,11 @@ export default async function RootLayout({
   // Render per request so Next can apply the fresh CSP nonce from proxy.ts.
   await connection();
   return (
-    <html lang="en" className={`${serif.variable} ${mono.variable}`}>
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`${serif.variable} ${mono.variable}`}
+    >
       <body>
         <SiteHeader />
         {children}

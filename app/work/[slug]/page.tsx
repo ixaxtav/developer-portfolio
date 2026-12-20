@@ -17,6 +17,11 @@ export async function generateMetadata({
     title: `${project.company} — ${project.title}`,
     description: project.intro,
     alternates: { canonical: `/work/${slug}` },
+    twitter: {
+      card: "summary_large_image",
+      title: `${project.company} — ${project.title}`,
+      description: project.intro,
+    },
     openGraph: {
       title: `${project.company} — ${project.title}`,
       description: project.intro,

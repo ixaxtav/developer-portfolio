@@ -24,11 +24,11 @@ export const projects: Project[] = [
   {
     slug: "allclear",
     company: "AllClear.ai",
-    title: "Less friction. Better workflows.",
+    title: "Routing leads across providers",
     category: "Workflow engineering & AI integration",
     period: "2024 – Present",
     intro:
-      "Onboarding, qualification, and lead routing across an embedded partner app, customer portal, and backend services.",
+      "I batched qualification checks and built routing rules so each partner could distribute leads across providers.",
     outcome:
       "Reduced repeated backend work and helped improve the path from lead to customer contact.",
     stack: ["React", "TypeScript", "NestJS", "Go", "Google Cloud"],
@@ -70,11 +70,11 @@ export const projects: Project[] = [
   {
     slug: "dataremote",
     company: "DataRemote",
-    title: "Device events, made useful.",
+    title: "Live status for telecom devices",
     category: "Connected devices & real-time interfaces",
     period: "2022 – 2024",
     intro:
-      "Device-management interfaces that connect telecom hardware, backend services, and the people operating them.",
+      "I connected device events to a React interface using WebSockets so operators could see status changes as they happened.",
     outcome:
       "Connected backend device events to live interface updates and delivered local web UI with firmware engineers.",
     stack: ["React", "TypeScript", "Python", "Flask", "WebSockets", "Docker"],
@@ -105,11 +105,11 @@ export const projects: Project[] = [
   {
     slug: "imrecruitable",
     company: "ImRecruitable",
-    title: "From idea to recruiting platform.",
+    title: "College recruiting for athletes",
     category: "Founding development & product delivery",
     period: "2018 – 2020",
     intro:
-      "The initial college recruiting application: athlete profiles, college discovery, and tools for coaches.",
+      "I launched the first version of ImRecruitable, with athlete profiles, college search, and recruiting tools for coaches.",
     outcome:
       "Built and launched the initial application, including authentication, subscriptions, media, and administration.",
     stack: ["React", "Node.js", "Express", "MongoDB", "Stripe"],
@@ -141,7 +141,8 @@ export const projects: Project[] = [
       alt: "ImRecruitable college search: filters for division, location, and tuition beside a list of colleges with Favorite and Email buttons.",
       width: 711,
       height: 448,
-      caption: "College search in the original ImRecruitable app, built from public college data.",
+      caption:
+        "College search in the original ImRecruitable app, built from public college data.",
     },
   },
 ];

@@ -4,6 +4,11 @@ import profile from "@/content/profile.json";
 export const metadata: Metadata = {
   title: "Privacy",
   description: "How this portfolio handles visitor information.",
+  openGraph: {
+    title: "Privacy",
+    description: "How this portfolio handles visitor information.",
+    url: "/privacy",
+  },
   alternates: { canonical: "/privacy" },
 };
 export default function PrivacyPage() {
@@ -24,7 +29,7 @@ export default function PrivacyPage() {
         Vercel hosts the site and may process ordinary request information,
         including IP addresses, browser details, and requested URLs, to deliver
         and secure it. See{" "}
-        <a className="link" href="https://vercel.com/legal/privacy-policy">
+        <a className="link" href="https://vercel.com/legal/privacy-notice">
           Vercel’s privacy policy
         </a>{" "}
         for details about its services.
@@ -37,7 +42,10 @@ export default function PrivacyPage() {
       </p>
       <h2>Questions</h2>
       <p>
-        <a className="link" href={`mailto:${profile.email}`}>Email me about privacy</a>.
+        <a className="link" href={`mailto:${profile.email}`}>
+          Email me about privacy
+        </a>
+        .
       </p>
       <p className="meta">Updated September 24, 2026</p>
     </main>

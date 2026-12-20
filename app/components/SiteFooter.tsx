@@ -18,7 +18,6 @@ export function SiteFooter() {
           </Link>
         </div>
       </div>
-      <div className="tv-static" aria-hidden="true" />
     </footer>
   );
 }
