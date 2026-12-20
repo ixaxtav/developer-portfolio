@@ -37,7 +37,7 @@ CI runs on pull requests and pushes to main. Dependabot checks npm weekly and Gi
 - `app/components/ProjectArt.tsx` holds decorative, inline SVGs keyed by project slug. Add matching art for each new case study.
 - `app/work/[slug]/page.tsx`: case-study pages.
 - `app/globals.css`: responsive design, visible focus, reduced-motion, and print styles.
-- `public/avatar.jpg`: the portrait.
+- `public/avatar.jpg` is the 800 × 800 illustrated portrait. Keep the face and mug inside the circular crop and use full color on all devices.
 - `public/images/`: case-study images, limited to published marketing material and public data. No operational/customer screenshots are served.
 
 The case studies describe professional work whose source is private. Original workflow diagrams use no customer records, device identifiers, payroll details, or location data.
