@@ -11,7 +11,7 @@ export function SiteHeader() {
       <header className="masthead page-width">
         <Link className="wordmark" href="/" aria-label="Ixax Tavarez, home">
           <svg viewBox="0 0 44 36" aria-hidden="true" width="44" height="36">
-            <circle cx="22" cy="18" r="17" fill="var(--highlight)" />
+            <circle cx="22" cy="18" r="17" fill="var(--sky)" />
             <path
               d="M12 10 3 18l9 8M32 10l9 8-9 8M26 5l-8 26"
               fill="none"

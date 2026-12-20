@@ -2,7 +2,7 @@
 
 [www.ixaxtavarez.com](https://www.ixaxtavarez.com)
 
-A personal portfolio for my work as a lead full-stack developer. Built with Next.js 16, React 19, TypeScript, and plain CSS. The visual direction carries on the original site: black ink on warm paper, double rules, Roboto Serif, Courier Prime, and a yellow marker stroke. The home page leads with three illustrated case studies. The marker and arrow draw once. Project illustrations respond to hover and keyboard focus. Reduced motion keeps the layout still.
+A personal portfolio for my work as a lead full-stack developer. Built with Next.js 16, React 19, TypeScript, and plain CSS. The visual direction carries on the original site: dark brown ink on warm paper, double rules, Roboto Serif, Courier Prime, sky-blue brushstrokes and a yellow marker. The illustrations on the home page carry through to the corresponding case studies. The contact section and 404 page share a paper airplane that moves when a link receives focus or hover. The home page leads with three illustrated case studies. The marker and arrow draw once. Project links respond to hover and keyboard focus. Reduced motion keeps the layout still.
 
 ## Develop
 
@@ -34,10 +34,11 @@ CI runs on pull requests and pushes to main. Dependabot checks npm weekly and Gi
 
 - `content/profile.json`: public professional facts, job dates, skills, and résumé copy. Keep it free of private phone numbers, precise addresses, and credentials.
 - `lib/projects.ts`: case-study narratives and conceptual workflows. Describe actual contributions; don't invent performance metrics or publish internal business rules.
-- `app/components/ProjectArt.tsx` holds decorative, inline SVGs keyed by project slug. Add matching art for each new case study.
+- `app/components/ProjectArt.tsx` holds decorative, inline SVGs keyed by project slug. Add matching art for each new case study. The same SVG appears on the project link and detail page.
 - `app/work/[slug]/page.tsx`: case-study pages.
 - `app/globals.css`: responsive design, visible focus, reduced-motion, and print styles.
 - `public/avatar.jpg` is the 800 × 800 illustrated portrait. Keep the face and mug inside the circular crop and use full color on all devices.
+- `app/opengraph-image.tsx` also uses the public avatar for social previews. Check `/opengraph-image` and `/twitter-image` after changing it.
 - `public/images/`: case-study images, limited to published marketing material and public data. No operational/customer screenshots are served.
 
 The case studies describe professional work whose source is private. Original workflow diagrams use no customer records, device identifiers, payroll details, or location data.

@@ -14,7 +14,9 @@ export const metadata: Metadata = {
 export default function PrivacyPage() {
   return (
     <main id="main-content" className="page-width prose-page">
-      <h1>Your visit, your privacy.</h1>
+      <h1>
+        Your visit, your <span className="marked">privacy.</span>
+      </h1>
       <p className="case-intro">
         This portfolio is here to show my work and make it easy to get in touch.
       </p>

@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import profile from "@/content/profile.json";
 import { projects } from "@/lib/projects";
 import { Icon } from "./components/Icon";
+import { PaperPlane } from "./components/PaperPlane";
 import { ProjectArt } from "./components/ProjectArt";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
@@ -158,7 +159,9 @@ export default function Home() {
         className="page-width section approach"
         aria-labelledby="approach-title"
       >
-        <h2 id="approach-title">The details are the work.</h2>
+        <h2 id="approach-title">
+          The <span className="marked">details</span> are the work.
+        </h2>
         <div>
           <p>
             I look for the slow request, the unexpected response, and the
@@ -236,21 +239,28 @@ export default function Home() {
       </section>
 
       <section id="contact" className="contact" aria-labelledby="contact-title">
-        <div className="page-width">
-          <h2 id="contact-title" className="section-title">
-            Contact
-          </h2>
-          <p className="contact-lead">
-            Have a role, a product, or a difficult problem in mind? Let’s talk.
-          </p>
-          <div className="contact-links">
-            <a className="button button-light" href={`mailto:${profile.email}`}>
-              {profile.email}
-            </a>
-            <a className="link" href={profile.linkedin}>
-              LinkedIn
-            </a>
+        <div className="page-width contact-content">
+          <div>
+            <h2 id="contact-title" className="section-title">
+              Contact
+            </h2>
+            <p className="contact-lead">
+              Have a role, a product, or a difficult problem in mind? Let’s
+              talk.
+            </p>
+            <div className="contact-links">
+              <a
+                className="button button-light"
+                href={`mailto:${profile.email}`}
+              >
+                {profile.email}
+              </a>
+              <a className="link" href={profile.linkedin}>
+                LinkedIn
+              </a>
+            </div>
           </div>
+          <PaperPlane />
         </div>
       </section>
     </main>

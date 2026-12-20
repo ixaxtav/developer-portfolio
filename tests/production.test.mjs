@@ -102,7 +102,7 @@ test("pages render current content, one main heading, and their own canonical UR
   );
 });
 
-test("each selected project has one link and a project-specific social preview", async () => {
+test("each selected project has one link, matching artwork and its own social title", async () => {
   const home = await (await fetch(base)).text();
   const work = home.slice(
     home.indexOf('id="work"'),
@@ -111,6 +111,15 @@ test("each selected project has one link and a project-specific social preview",
   for (const path of pagePaths.filter((item) => item.startsWith("/work/"))) {
     assert.equal(work.split(`href="${path}"`).length - 1, 1, path);
     const html = await (await fetch(base + path)).text();
+    const slug = path.split("/").pop();
+    const art = html.match(
+      /<svg class="project-art"[^>]*>[\s\S]*?<\/svg>/,
+    )?.[0];
+    assert.ok(art, `Missing illustration for ${slug}`);
+    const story = work
+      .split("<article>")
+      .find((item) => item.includes(`href="${path}"`));
+    assert.ok(story?.includes(art), `Illustrations differ for ${slug}`);
     const headline = html.match(/<h1[^>]*>([^<]+)<\/h1>/)?.[1];
     assert.ok(headline);
     assert.ok(
